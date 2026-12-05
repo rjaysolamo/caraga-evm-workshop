@@ -1,10 +1,11 @@
+# Default settings used by Forge for builds, tests, and scripts.
 [profile.default]
-src = "src"
-test = "test"
-script = "script"
-out = "out"
-libs = ["lib"]
-solc_version = "0.8.24"
-optimizer = true
-optimizer_runs = 200
-fuzz.runs = 256
+src = "src" # Solidity contract source directory.
+test = "test" # Foundry test directory.
+script = "script" # Deployment and automation scripts.
+out = "out" # Generated compiler artifacts.
+libs = ["lib"] # Directory for external Solidity libraries.
+solc_version = "0.8.24" # Pin compiler version for consistent builds.
+optimizer = true # Enable Solidity compiler optimizations.
+optimizer_runs = 200 # Optimization trade-off setting.
+fuzz.runs = 256 # Default generated test cases for each fuzz test.
