@@ -21,6 +21,8 @@ contract CrowdfundingTest {
     address private constant ALICE = address(0xA11CE);
     address private constant BOB = address(0xB0B);
 
+    receive() external payable {}
+
     function setUp() public {
         campaign = new Crowdfunding(GOAL, DURATION);
         vm.deal(ALICE, 10 ether);
