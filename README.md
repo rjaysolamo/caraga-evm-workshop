@@ -35,6 +35,7 @@ anvil --version
 ## Documentation
 
 - [Running and testing the project](docs/run-and-test.md) — installation, compilation, test commands, local deployment, and troubleshooting.
+- [Solidity code reading guide](docs/code-reading-guide.md) — comments, functions, modifiers, custom errors, events, and security patterns.
 - [Workshop outline](docs/workshop-outline.md)
 - [EVM glossary](docs/evm-glossary.md)
 
