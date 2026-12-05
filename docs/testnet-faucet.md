@@ -106,9 +106,9 @@ forge test -vv
 Deploy the workshop contract:
 
 ```sh
-forge script script/Deploy.s.sol:Deploy \\
-  --rpc-url "$SEPOLIA_RPC_URL" \\
-  --broadcast \\
+forge script script/Deploy.s.sol:Deploy \
+  --rpc-url "$SEPOLIA_RPC_URL" \
+  --broadcast \
   --private-key "$SEPOLIA_PRIVATE_KEY"
 ```
 
