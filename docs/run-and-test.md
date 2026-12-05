@@ -19,7 +19,7 @@ On macOS, Linux, or WSL:
 
 ```sh
 curl -L https://foundry.paradigm.xyz | bash
-` ``
+```
 
 Then open a new terminal (or reload your shell configuration) and run:
 
