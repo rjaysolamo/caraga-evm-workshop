@@ -1,0 +1,6 @@
+{
+  // Recommended extension for Solidity syntax highlighting and language support.
+  "recommendations": [
+    "JuanBlanco.solidity"
+  ]
+}
