@@ -1,13 +1,8 @@
 {
-  // Treat Solidity source, Foundry tests, and deployment scripts as Solidity.
+  // Recognize Solidity contracts, Foundry tests, and deployment scripts.
   "files.associations": {
     "*.sol": "solidity",
     "*.t.sol": "solidity",
     "*.s.sol": "solidity"
-  },
-  // Keep Solidity files readable and consistently formatted.
-  "[solidity]": {
-    "editor.formatOnSave": true,
-    "editor.defaultFormatter": "JuanBlanco.solidity"
   }
 }
