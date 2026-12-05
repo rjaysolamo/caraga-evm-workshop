@@ -32,6 +32,12 @@ cast --version
 anvil --version
 ```
 
+## Documentation
+
+- [Running and testing the project](docs/run-and-test.md) — installation, compilation, test commands, local deployment, and troubleshooting.
+- [Workshop outline](docs/workshop-outline.md)
+- [EVM glossary](docs/evm-glossary.md)
+
 ## Quick start
 
 Clone the repository and enter its directory:
