@@ -8,11 +8,8 @@ import {
   useWriteContract,
 } from "wagmi";
 import { formatEther, isAddress } from "viem";
-import {
-  anvil,
-  crowdfundingAbi,
-  crowdfundingAddress,
-} from "./web3";
+import { sepolia } from "viem/chains";
+import { crowdfundingAbi, crowdfundingAddress } from "./web3";
 
 function shortAddress(address: string): string {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
@@ -54,7 +51,7 @@ export default function App() {
   };
 
   const send = (functionName: "contribute" | "withdraw" | "claimRefund") => {
-    if (!enabled || chainId !== anvil.id) return;
+    if (!enabled || chainId !== sepolia.id) return;
     if (functionName === "contribute") {
       const value = Number(amount);
       if (!Number.isFinite(value) || value <= 0) return;
@@ -64,15 +61,15 @@ export default function App() {
     writeContract({ ...contract, functionName });
   };
 
-  const wrongNetwork = isConnected && chainId !== anvil.id;
+  const wrongNetwork = isConnected && chainId !== sepolia.id;
 
   return (
     <main className="shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">CARAGA EVM WORKSHOP · LIVE LAB</p>
+          <p className="eyebrow">CARAGA EVM WORKSHOP · SEPOLIA TESTNET</p>
           <h1>Crowdfunding dApp</h1>
-          <p className="muted">Connect a wallet, read contract state, and send transactions to Anvil.</p>
+          <p className="muted">Connect a wallet, read contract state, and send transactions to Ethereum Sepolia.</p>
         </div>
         {isConnected ? (
           <button className="secondary" onClick={() => disconnect()}>{shortAddress(address ?? "")} · Disconnect</button>
@@ -87,8 +84,8 @@ export default function App() {
         )}
       </header>
 
-      {!enabled && <p className="notice">Set VITE_CONTRACT_ADDRESS in frontend/.env.local to your deployed contract address.</p>}
-      {wrongNetwork && <p className="notice">Switch your wallet to Anvil Local (Chain ID 31337) before sending transactions.</p>}
+      {!enabled && <p className="notice">Set VITE_CONTRACT_ADDRESS in frontend/.env.local to your Sepolia contract address.</p>}
+      {wrongNetwork && <p className="notice">Switch your wallet to Ethereum Sepolia (Chain ID 11155111) before sending transactions.</p>}
 
       <section className="grid">
         <article className="panel">
@@ -109,7 +106,7 @@ export default function App() {
         <div>
           <p className="eyebrow">CONTRIBUTE</p>
           <h2>Support this campaign</h2>
-          <p className="muted">Your wallet will ask you to confirm the transaction.</p>
+          <p className="muted">Use Sepolia test ETH. Your wallet will show the estimated gas fee before you confirm.</p>
         </div>
         <div className="action-row">
           <input aria-label="Contribution amount in ETH" type="number" min="0.000001" step="0.001" value={amount} onChange={(event) => setAmount(event.target.value)} />
@@ -133,9 +130,13 @@ export default function App() {
       {(isWriting || isConfirming) && <p className="notice">Transaction submitted. Waiting for wallet or network confirmation…</p>}
       {isConfirmed && <p className="success">Transaction confirmed: {hash}</p>}
       {writeError && <p className="error">{writeError.message}</p>}
-      {hash && <p className="muted break">Transaction hash: {hash}</p>}
+      {hash && (
+        <p className="muted break">
+          Transaction: <a href={`https://sepolia.etherscan.io/tx/${hash}`} target="_blank" rel="noreferrer">{hash}</a>
+        </p>
+      )}
 
-      <footer>Educational demo · Local Anvil network · Never use real funds</footer>
+      <footer>Educational demo · Ethereum Sepolia · Test ETH only · Never use real funds</footer>
     </main>
   );
 }
