@@ -37,7 +37,7 @@ anvil --version
 - [Running and testing the project](docs/run-and-test.md) — installation, compilation, test commands, local deployment, and troubleshooting.
 - [Getting free Sepolia testnet ETH](docs/testnet-faucet.md) — wallet setup, faucet instructions, Sepolia configuration, and optional public testnet deployment.
 - [Solidity code reading guide](docs/code-reading-guide.md) — comments, functions, modifiers, custom errors, events, and security patterns.
-- [Workshop outline](docs/workshop-outline.md)
+- [Frontend dApp lab](docs/frontend-dapp.md) — React, Vite, TypeScript, wagmi, viem, wallet connection, contract reads/writes, and Anvil interaction.\n- [Workshop outline](docs/workshop-outline.md)
 - [EVM glossary](docs/evm-glossary.md)
 
 ## Quick start
@@ -125,7 +125,7 @@ cast send $CONTRACT_ADDRESS "contribute()" --value 0.1ether --rpc-url http://127
 3. Run the tests and inspect the assertions.
 4. Add a feature or a test as an individual exercise.
 5. Start Anvil and deploy the contract.
-6. Read state and submit a contribution using Cast.
+6. Read state and submit a contribution using Cast\n7. Connect the React frontend to the deployed contract and submit a wallet-approved transaction.
 
 ## Exercises
 
@@ -135,7 +135,7 @@ cast send $CONTRACT_ADDRESS "contribute()" --value 0.1ether --rpc-url http://127
 - Discuss how the contract should behave if the creator is a contract that rejects ETH.
 - Review the state changes before every external call.
 
-## Important security note
+## Frontend dApp lab\n\nThe `frontend/` directory contains a React + Vite + TypeScript application using wagmi and viem. Participants can connect an injected wallet, read campaign state, contribute ETH, and invoke the creator withdrawal or refund functions against a local Anvil deployment. See [Frontend dApp lab](docs/frontend-dapp.md) for setup instructions.\n\n## Important security note
 
 This is an educational workshop project, not production-ready crowdfunding software. It has not undergone an independent security audit. Do not deploy it with real funds. Production systems need a threat model, comprehensive testing, audit, operational controls, and careful review of edge cases.
 

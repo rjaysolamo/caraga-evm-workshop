@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Manrope", sans-serif;
+  color: #edf2f4;
+  background: #101820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #102027;
+  background: #70e1c1;
+  font-weight: 800;
+  cursor: pointer;
+}
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.secondary { color: #eaf1f3; background: #263640; }
+.shell { width: min(100% - 36px, 1000px); margin: 0 auto; padding: 64px 0 32px; }
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 36px; }
+h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.06em; }
+h2 { margin: 8px 0; }
+.eyebrow { color: #70e1c1; font: 500 11px "DM Mono", monospace; letter-spacing: .14em; }
+.muted { color: #9caeb7; line-height: 1.6; }
+.connectors { display: flex; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+.panel { background: #182630; border: 1px solid #2a3b46; border-radius: 16px; padding: 22px; }
+.panel strong { display: block; margin-top: 12px; font-size: clamp(1.2rem, 3vw, 1.8rem); overflow-wrap: anywhere; }
+.actions { margin-top: 14px; }
+.action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+input { width: 180px; border: 1px solid #40545f; border-radius: 10px; padding: 12px; color: white; background: #101820; }
+.notice, .success, .error { padding: 14px; border-radius: 10px; overflow-wrap: anywhere; }
+.notice { color: #f5d68a; background: #3a321d; }
+.success { color: #70e1c1; background: #193a34; }
+.error { color: #ffaaa6; background: #402725; }
+.break { overflow-wrap: anywhere; }
+footer { margin-top: 36px; color: #71838d; font: 12px "DM Mono", monospace; }
+@media (max-width: 700px) {
+  .shell { padding-top: 32px; }
+  .topbar { flex-direction: column; }
+  .grid { grid-template-columns: 1fr; }
+  .connectors { flex-wrap: wrap; }
+}
