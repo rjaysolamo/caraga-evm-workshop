@@ -86,6 +86,45 @@ forge script script/Deploy.s.sol:Deploy \
 
 Use only a disposable test wallet with no real funds. Keep credentials in a local ignored `.env` file; never commit private keys or seed phrases. Inspect the deployment transaction on [Sepolia Etherscan](https://sepolia.etherscan.io/).
 
+## Day 3: Sepolia live deployment and gas demonstration
+
+The hands-on Day 3 workshop uses **Ethereum Sepolia** (chain ID `11155111`) so participants can observe real EVM transactions and gas fees without using real-money ETH.
+
+### Recommended classroom flow
+
+1. The instructor deploys the Crowdfunding contract to Sepolia before the session and shares the contract address.
+2. Participants request Sepolia test ETH using their own dedicated test wallets.
+3. Participants connect MetaMask to Sepolia and open the React dApp.
+4. Each participant submits a small contribution to the shared campaign.
+5. Open the deployment and contribution transactions on [Sepolia Etherscan](https://sepolia.etherscan.io/).
+6. Compare the gas used, effective gas price, and transaction fee for deployment versus contribution.
+
+This approach lets everyone experience a real public-testnet transaction without requiring every participant to pay the deployment fee. Each participant still needs test ETH to send their own contribution transaction.
+
+### Understand the gas fee
+
+For an EIP-1559 transaction, the transaction fee is:
+
+`transaction fee = gasUsed × effectiveGasPrice`
+
+- **Gas used:** the amount of EVM computation consumed.
+- **Effective gas price:** the price paid per unit of gas.
+- **Gas limit:** the maximum gas the sender allows the transaction to consume.
+- **Transaction fee:** the amount paid by the sender, denominated in ETH (or test ETH on Sepolia).
+
+Ask participants to find **Gas Used**, **Gas Price**, and **Transaction Fee** on Etherscan. Contract deployment usually consumes more gas than a simple ETH transfer because the deployment stores contract bytecode on-chain.
+
+**Important:** Sepolia ETH has no intended monetary value, but Sepolia transactions still consume gas and require a testnet ETH balance. It is a public testnet, not a zero-gas simulation.
+
+### Useful Sepolia resources
+
+- [Alchemy Sepolia Faucet](https://www.alchemy.com/faucets/ethereum-sepolia) — request Sepolia test ETH.
+- [Ethereum.org testnet documentation](https://ethereum.org/developers/docs/networks/) — network and testnet information.
+- [Sepolia Etherscan](https://sepolia.etherscan.io/) — inspect deployments, transactions, gas used, and transaction fees.
+- [Day 3 instructor guide](docs/day-3-instructor-guide.md) — complete deployment walkthrough, teaching notes, and troubleshooting.
+
+Use a dedicated test wallet with no real funds. Never share seed phrases or private keys, and never deploy this educational contract to Ethereum mainnet.
+
 ## Local Anvil
 
 Anvil remains useful for local tests and deadline-dependent demonstrations that should not wait seven days.
