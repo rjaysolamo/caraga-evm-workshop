@@ -1,18 +1,17 @@
 import { createConfig, http } from "wagmi";
 import { injected } from "wagmi/connectors";
-import { defineChain } from "viem";
+import { sepolia } from "viem/chains";
 
-export const anvil = defineChain({
-  id: 31337,
-  name: "Anvil Local",
-  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
-  rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } },
-});
+const sepoliaRpcUrl =
+  import.meta.env.VITE_SEPOLIA_RPC_URL ||
+  "https://ethereum-sepolia-rpc.publicnode.com";
 
 export const config = createConfig({
-  chains: [anvil],
+  chains: [sepolia],
   connectors: [injected()],
-  transports: { [anvil.id]: http() },
+  transports: {
+    [sepolia.id]: http(sepoliaRpcUrl),
+  },
 });
 
 export const crowdfundingAddress = import.meta.env.VITE_CONTRACT_ADDRESS as
