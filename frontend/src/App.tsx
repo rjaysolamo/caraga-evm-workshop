@@ -132,7 +132,7 @@ export default function App() {
 
       {(isWriting || isConfirming) && <p className="notice">Transaction submitted. Waiting for wallet or network confirmation…</p>}
       {isConfirmed && <p className="success">Transaction confirmed: {hash}</p>}
-      {writeError && <p className="error">{writeError.shortMessage ?? writeError.message}</p>}
+      {writeError && <p className="error">{writeError.message}</p>}
       {hash && <p className="muted break">Transaction hash: {hash}</p>}
 
       <footer>Educational demo · Local Anvil network · Never use real funds</footer>
