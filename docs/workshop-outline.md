@@ -35,3 +35,4 @@
 ## Completion criteria
 
 Each participant should compile the project, run the test suite, deploy to Anvil, and successfully read contract state or submit a local transaction.
+\n\n## Frontend dApp integration lab\n\n| Duration | Activity | Participant output |\n|---|---|---|\n| 15 min | Explain React, Vite, wagmi, viem, and wallet-provider architecture | Understand browser-to-wallet-to-EVM flow |\n| 20 min | Configure MetaMask for local Anvil and connect the frontend | Connected wallet and correct chain |\n| 25 min | Read campaign state and submit a contribution | Wallet-approved transaction and updated state |\n| 20 min | Explore withdrawal/refund conditions and transaction errors | Understand contract-enforced rules |\n\nParticipants should complete the frontend lab in [frontend-dapp.md](frontend-dapp.md). Keep all exercises on local Anvil with disposable development accounts.\n
