@@ -11,16 +11,18 @@ By completing the lab, participants will be able to:
 - Explain the EVM account, transaction, gas, storage, memory, and calldata model.
 - Read and write Solidity contracts using state variables, mappings, events, custom errors, and modifiers.
 - Compile and test contracts with Foundry.
+- Deploy a contract to Ethereum Sepolia and inspect its transaction fee.
+- Connect a wallet to a React dApp and submit a testnet transaction.
 - Apply checks-effects-interactions and basic reentrancy protection.
-- Deploy to a local Anvil chain and interact with a contract using Cast.
 
 ## Toolchain
 
 - [Visual Studio Code](https://code.visualstudio.com/) — editor
 - [Foundry](https://getfoundry.sh/) — Solidity development toolkit
 - Forge — build and test
-- Anvil — local JSON-RPC Ethereum node
+- Anvil — local JSON-RPC Ethereum node for local tests
 - Cast — command-line contract interaction
+- MetaMask — wallet connection and transaction signing
 
 ## Requirements
 
@@ -35,9 +37,11 @@ anvil --version
 ## Documentation
 
 - [Running and testing the project](docs/run-and-test.md) — installation, compilation, test commands, local deployment, and troubleshooting.
-- [Getting free Sepolia testnet ETH](docs/testnet-faucet.md) — wallet setup, faucet instructions, Sepolia configuration, and optional public testnet deployment.
+- [Getting free Sepolia testnet ETH](docs/testnet-faucet.md) — wallet setup, faucet instructions, Sepolia configuration, and testnet deployment.
 - [Solidity code reading guide](docs/code-reading-guide.md) — comments, functions, modifiers, custom errors, events, and security patterns.
-- [Frontend dApp lab](docs/frontend-dapp.md) — React, Vite, TypeScript, wagmi, viem, wallet connection, contract reads/writes, and Anvil interaction.\n- [Workshop outline](docs/workshop-outline.md)
+- [Frontend dApp lab](docs/frontend-dapp.md) — React, Vite, TypeScript, wagmi, viem, MetaMask, Sepolia contract reads/writes, and gas inspection.
+- [Day 3 instructor guide](docs/day-3-instructor-guide.md) — teaching plan, instructor checklist, Sepolia deployment, gas walkthrough, MetaMask integration, student challenge, and troubleshooting.
+- [Workshop outline](docs/workshop-outline.md)
 - [EVM glossary](docs/evm-glossary.md)
 
 ## Quick start
@@ -49,7 +53,7 @@ git clone https://github.com/rjaysolamo/caraga-evm-workshop.git
 cd caraga-evm-workshop
 ```
 
-Build and run the tests:
+Build and run the tests locally:
 
 ```sh
 forge build
@@ -67,75 +71,106 @@ The example contract supports:
 
 The contract uses custom errors, events, checks-effects-interactions, and a reentrancy guard. The test suite uses Foundry cheatcodes through a minimal local interface, so this repository does not require an external test library.
 
-### Run a local blockchain
+## Deploy to Ethereum Sepolia
 
-In terminal 1:
+The Day 3 public-network exercise uses Ethereum Sepolia (chain ID `11155111`). Participants need a dedicated test wallet, Sepolia test ETH, and a Sepolia RPC endpoint. Follow [Getting Free Sepolia Testnet ETH](docs/testnet-faucet.md) and the [Day 3 instructor guide](docs/day-3-instructor-guide.md).
+
+The deployment command is:
+
+```sh
+forge script script/Deploy.s.sol:Deploy \
+  --rpc-url "$SEPOLIA_RPC_URL" \
+  --broadcast \
+  --private-key "$SEPOLIA_PRIVATE_KEY"
+```
+
+Use only a disposable test wallet with no real funds. Keep credentials in a local ignored `.env` file; never commit private keys or seed phrases. Inspect the deployment transaction on [Sepolia Etherscan](https://sepolia.etherscan.io/).
+
+## Day 3: Sepolia live deployment and gas demonstration
+
+The hands-on Day 3 workshop uses **Ethereum Sepolia** (chain ID `11155111`) so participants can observe real EVM transactions and gas fees without using real-money ETH.
+
+### Recommended classroom flow
+
+1. The instructor deploys the Crowdfunding contract to Sepolia before the session and shares the contract address.
+2. Participants request Sepolia test ETH using their own dedicated test wallets.
+3. Participants connect MetaMask to Sepolia and open the React dApp.
+4. Each participant submits a small contribution to the shared campaign.
+5. Open the deployment and contribution transactions on [Sepolia Etherscan](https://sepolia.etherscan.io/).
+6. Compare the gas used, effective gas price, and transaction fee for deployment versus contribution.
+
+This approach lets everyone experience a real public-testnet transaction without requiring every participant to pay the deployment fee. Each participant still needs test ETH to send their own contribution transaction.
+
+### Understand the gas fee
+
+For an EIP-1559 transaction, the transaction fee is:
+
+`transaction fee = gasUsed × effectiveGasPrice`
+
+- **Gas used:** the amount of EVM computation consumed.
+- **Effective gas price:** the price paid per unit of gas.
+- **Gas limit:** the maximum gas the sender allows the transaction to consume.
+- **Transaction fee:** the amount paid by the sender, denominated in ETH (or test ETH on Sepolia).
+
+Ask participants to find **Gas Used**, **Gas Price**, and **Transaction Fee** on Etherscan. Contract deployment usually consumes more gas than a simple ETH transfer because the deployment stores contract bytecode on-chain.
+
+**Important:** Sepolia ETH has no intended monetary value, but Sepolia transactions still consume gas and require a testnet ETH balance. It is a public testnet, not a zero-gas simulation.
+
+### Useful Sepolia resources
+
+- [Alchemy Sepolia Faucet](https://www.alchemy.com/faucets/ethereum-sepolia) — request Sepolia test ETH.
+- [Ethereum.org testnet documentation](https://ethereum.org/developers/docs/networks/) — network and testnet information.
+- [Sepolia Etherscan](https://sepolia.etherscan.io/) — inspect deployments, transactions, gas used, and transaction fees.
+- [Day 3 instructor guide](docs/day-3-instructor-guide.md) — complete deployment walkthrough, teaching notes, and troubleshooting.
+
+Use a dedicated test wallet with no real funds. Never share seed phrases or private keys, and never deploy this educational contract to Ethereum mainnet.
+
+## Local Anvil
+
+Anvil remains useful for local tests and deadline-dependent demonstrations that should not wait seven days.
+
+Start Anvil in terminal 1:
 
 ```sh
 anvil
 ```
 
-Keep Anvil running. It prints development accounts and private keys. These keys are for local testing only; never fund or reuse them on a public network.
+Keep it running. It prints disposable development accounts and private keys. These keys are for local testing only; never fund or reuse them on a public network.
 
-### Deploy locally
-
-In terminal 2:
+In terminal 2, deploy locally:
 
 ```sh
 forge script script/Deploy.s.sol:Deploy --rpc-url http://127.0.0.1:8545 --broadcast --private-key <ANVIL_PRIVATE_KEY>
 ```
 
-Use one of the private keys printed by your local Anvil instance. Do not commit private keys or put real wallet secrets in shell history.
-
-### Interact with the deployed contract
-
-Set the address printed by the deployment command:
-
-```sh
-export CONTRACT_ADDRESS=<DEPLOYED_CONTRACT_ADDRESS>
-```
-
-Read public values:
-
-```sh
-cast call $CONTRACT_ADDRESS "goal()(uint256)" --rpc-url http://127.0.0.1:8545
-cast call $CONTRACT_ADDRESS "deadline()(uint256)" --rpc-url http://127.0.0.1:8545
-```
-
-Contribute using an Anvil development account:
-
-```sh
-cast send $CONTRACT_ADDRESS "contribute()" --value 0.1ether --rpc-url http://127.0.0.1:8545 --private-key <ANVIL_PRIVATE_KEY>
-```
-
 ## Suggested workshop sequence
-
-### Morning — concepts and live coding
-
-1. EVM architecture: accounts, transactions, gas, storage, memory, calldata.
-2. Solidity fundamentals: types, functions, mappings, structs, arrays.
-3. Contract design: events, custom errors, modifiers, and access control.
-4. Security foundations: reentrancy, authorization, validation, and external calls.
-5. Foundry workflow: project structure, compilation, and automated tests.
-
-### Afternoon — guided laboratory
 
 1. Inspect the starter project and compile it.
 2. Read the crowdfunding contract and trace its state transitions.
 3. Run the tests and inspect the assertions.
-4. Add a feature or a test as an individual exercise.
-5. Start Anvil and deploy the contract.
-6. Read state and submit a contribution using Cast\n7. Connect the React frontend to the deployed contract and submit a wallet-approved transaction.
+4. Configure a Sepolia test wallet and request test ETH.
+5. Deploy the contract to Sepolia using Foundry.
+6. Inspect gas used, gas price, and transaction fee on Sepolia Etherscan.
+7. Connect MetaMask and the React frontend to the deployed contract.
+8. Submit a contribution and inspect its transaction receipt.
 
 ## Exercises
 
+- Calculate the transaction fee from gas used and effective gas price.
+- Compare deployment gas with contribution transaction gas.
 - Add a test proving that a contributor cannot claim a refund twice.
 - Add a test proving that the creator cannot withdraw when the goal is not reached.
 - Add a view function that returns the remaining time while the campaign is active.
 - Discuss how the contract should behave if the creator is a contract that rejects ETH.
 - Review the state changes before every external call.
 
-## Frontend dApp lab\n\nThe `frontend/` directory contains a React + Vite + TypeScript application using wagmi and viem. Participants can connect an injected wallet, read campaign state, contribute ETH, and invoke the creator withdrawal or refund functions against a local Anvil deployment. See [Frontend dApp lab](docs/frontend-dapp.md) for setup instructions.\n\n## Important security note
+## Frontend dApp lab
+
+The `frontend/` directory contains a React + Vite + TypeScript application using wagmi and viem. It connects an injected wallet, reads campaign state, contributes Sepolia test ETH, and links transactions to Sepolia Etherscan. See [Frontend dApp lab](docs/frontend-dapp.md) for setup instructions.
+
+For the Day 3 teaching sequence, use the [Day 3 instructor guide](docs/day-3-instructor-guide.md).
+
+## Important security note
 
 This is an educational workshop project, not production-ready crowdfunding software. It has not undergone an independent security audit. Do not deploy it with real funds. Production systems need a threat model, comprehensive testing, audit, operational controls, and careful review of edge cases.
 
