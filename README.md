@@ -78,6 +78,40 @@ foundryup
 
 If you use a shell other than Bash, reload that shell's configuration instead.
 
+### Install Foundry on Windows (PowerShell)
+
+Foundryup does not run directly in Windows PowerShell or Command Prompt. The recommended Windows setup is to use **Windows Subsystem for Linux (WSL 2)** with Ubuntu.
+
+1. Open **PowerShell as Administrator**.
+2. Install WSL with Ubuntu:
+
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+
+3. Restart Windows if prompted. Open **Ubuntu** from the Start menu and create your Linux username and password.
+4. In the Ubuntu terminal (not the PowerShell window), install Foundry:
+
+   ```sh
+   curl -L https://foundry.paradigm.xyz | bash
+   source ~/.bashrc
+   foundryup
+   ```
+
+5. Verify the installation in Ubuntu:
+
+   ```sh
+   forge --version
+   cast --version
+   anvil --version
+   ```
+
+6. Clone and run this workshop from the Ubuntu terminal. If you use VS Code, install the **WSL** extension, open the project folder in Ubuntu, and run `code .` from that folder.
+
+If `wsl --install` is not recognized, update Windows and install the **Windows Subsystem for Linux** feature using Microsoft's WSL setup guide: [Install WSL](https://learn.microsoft.com/windows/wsl/install).
+
+**Important:** Run the Foundry installation and `forge`/`cast`/`anvil` commands inside the Ubuntu/WSL terminal. Do not paste the Linux `source ~/.bashrc` command into PowerShell.
+
 ### Build and test the workshop
 
 After installation, clone the repository and run the commands from its root directory:
