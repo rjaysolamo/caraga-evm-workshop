@@ -28,7 +28,7 @@ anvil --version
 
 ## 2. Create a dedicated test wallet
 
-1. Install [MetaMask](https://metamask.io/).
+1. Install [OKX Wallet](https://web3.okx.com/download).
 2. Create a new wallet/account only for this workshop.
 3. Back up the recovery phrase securely. Never share it.
 4. Copy the account's public address (starts with `0x`).
@@ -37,7 +37,7 @@ A faucet only needs your public wallet address. Never enter your recovery phrase
 
 ## 3. Select Ethereum Sepolia
 
-In MetaMask, open the network selector and select **Sepolia**. If it is hidden, enable test networks in MetaMask settings.
+In OKX Wallet, open the network selector and select **Sepolia**. If it is hidden, enable test networks in OKX Wallet settings.
 
 | Network setting | Value |
 |---|---|
@@ -54,7 +54,7 @@ A faucet sends test ETH to your public wallet address. You need it to pay transa
 
 1. Open the [Alchemy Sepolia Faucet](https://www.alchemy.com/faucets/ethereum-sepolia).
 2. Sign in or complete any verification it requests.
-3. Paste your MetaMask **public address**.
+3. Paste your OKX Wallet **public address**.
 4. Submit the request.
 5. Use the transaction link provided by the faucet to check its status.
 
@@ -68,7 +68,7 @@ Never pay anyone who promises to send you test ETH. If a faucet requires mainnet
 
 ## 5. Verify your test ETH
 
-- Check that MetaMask is still set to **Sepolia** and view your balance.
+- Check that OKX Wallet is still set to **Sepolia** and view your balance.
 - Or paste your public address into [Sepolia Etherscan](https://sepolia.etherscan.io/).
 - If the balance is not visible, check the faucet transaction link and confirm that it sent funds to the correct address.
 
@@ -147,7 +147,7 @@ Open the deployed contract address on [Sepolia Etherscan](https://sepolia.ethers
 |---|---|
 | Faucet says the wallet is ineligible | Try another provider from Ethereum.org or use Anvil locally. |
 | Faucet request is rate-limited | Wait for the provider's cooldown. |
-| ETH does not appear | Check the transaction on Sepolia Etherscan and confirm MetaMask is on Sepolia. |
+| ETH does not appear | Check the transaction on Sepolia Etherscan and confirm OKX Wallet is on Sepolia. |
 | `code .` is not found | Open VS Code and use **File → Open Folder**. |
 | `forge` or `cast` is not found | Install Foundry and open a new integrated terminal. |
 | Foundry cannot connect | Check the RPC URL, internet connection, and provider status. |
