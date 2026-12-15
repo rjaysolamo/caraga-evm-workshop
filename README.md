@@ -38,6 +38,7 @@ anvil --version
 
 - [Running and testing the project](docs/run-and-test.md) — installation, compilation, test commands, local deployment, and troubleshooting.
 - [Getting free Sepolia testnet ETH](docs/testnet-faucet.md) — wallet setup, faucet instructions, Sepolia configuration, and testnet deployment.
+- [VS Code: free Sepolia ETH and deployment](docs/vscode-sepolia-setup.md) — install the Solidity extension, request faucet ETH, configure `.env`, verify the Sepolia chain ID, and deploy from VS Code's integrated terminal.
 - [Solidity code reading guide](docs/code-reading-guide.md) — comments, functions, modifiers, custom errors, events, and security patterns.
 - [Frontend dApp lab](docs/frontend-dapp.md) — React, Vite, TypeScript, wagmi, viem, MetaMask, Sepolia contract reads/writes, and gas inspection.
 - [Day 3 instructor guide](docs/day-3-instructor-guide.md) — teaching plan, instructor checklist, Sepolia deployment, gas walkthrough, MetaMask integration, student challenge, and troubleshooting.
