@@ -35,16 +35,21 @@ anvil --version
 
 A faucet only needs your public wallet address. Never enter your recovery phrase or private key on a faucet website.
 
-## 3. Select Ethereum Sepolia
+## 3. Add the Ethereum Sepolia network
 
 In OKX Wallet, open the network selector and select **Sepolia**. If it is hidden, enable test networks in OKX Wallet settings.
 
+Use these network details when adding or configuring the network manually:
+
 | Network setting | Value |
 |---|---|
-| Network | Ethereum Sepolia |
+| Network name | Ethereum Sepolia |
+| RPC URL | `https://ethereum-sepolia-rpc.publicnode.com` |
 | Chain ID | `11155111` |
-| Currency | `ETH` |
-| Explorer | [Sepolia Etherscan](https://sepolia.etherscan.io/) |
+| Currency symbol | `ETH` |
+| Block explorer URL | [https://sepolia.etherscan.io/](https://sepolia.etherscan.io/) |
+
+The RPC URL above is a public endpoint. Public RPC services may apply rate limits; you can also use a Sepolia endpoint from a provider such as Alchemy or Infura.
 
 ## 4. Request free Sepolia ETH
 
@@ -74,13 +79,13 @@ Never pay anyone who promises to send you test ETH. If a faucet requires mainnet
 
 ## 6. Configure the Sepolia RPC and local environment
 
-For workshop learning and prototyping, you can use the public [PublicNode Sepolia RPC](https://ethereum-sepolia-rpc.publicnode.com):
+For workshop learning and prototyping, use the public Sepolia RPC endpoint:
 
 ```text
 https://ethereum-sepolia-rpc.publicnode.com
 ```
 
-Public RPC endpoints may be rate-limited. Alternatively, create a Sepolia project with [Alchemy](https://www.alchemy.com/) or [Infura](https://www.infura.io/) and use its Sepolia HTTPS RPC URL.
+Alternatively, create a Sepolia project with [Alchemy](https://www.alchemy.com/) or [Infura](https://www.infura.io/) and use its Sepolia HTTPS RPC URL.
 
 In the VS Code integrated terminal, from the repository root, copy the sample environment file:
 
