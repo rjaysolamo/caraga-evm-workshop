@@ -26,13 +26,69 @@ By completing the lab, participants will be able to:
 
 ## Requirements
 
-Install Git, VS Code, and Foundry before the workshop. Verify the installation:
+Install Git, VS Code, and Foundry before the workshop.
+
+### Install Foundry on macOS (zsh)
+
+If your terminal prints `zsh: command not found: forge`, `cast`, or `anvil`, Foundry is either not installed or its binaries are not available in your shell's `PATH`.
+
+1. Open the macOS Terminal (or VS Code's integrated terminal).
+2. Install Foundry using the official installer:
+
+   ```sh
+   curl -L https://foundry.paradigm.xyz | bash
+   ```
+
+3. Restart the terminal so the Foundry environment changes are loaded. If you prefer not to restart, reload your zsh configuration:
+
+   ```sh
+   source ~/.zshrc
+   ```
+
+4. Install the Foundry tools:
+
+   ```sh
+   foundryup
+   ```
+
+5. Verify that all three commands are available:
+
+   ```sh
+   forge --version
+   cast --version
+   anvil --version
+   ```
+
+If `foundryup` is still reported as `command not found`, close and reopen Terminal, then run `foundryup` again. If `forge`, `cast`, or `anvil` is still not found after installation, check that Foundry's binary directory (`~/.foundry/bin`) is on your `PATH`. Add this line to `~/.zshrc`, then reload the file:
 
 ```sh
-forge --version
-cast --version
-anvil --version
+echo 'export PATH="$HOME/.foundry/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
 ```
+
+### Install Foundry on Linux
+
+Run the official installer, load your shell configuration, and install the tools:
+
+```sh
+curl -L https://foundry.paradigm.xyz | bash
+source ~/.bashrc
+foundryup
+```
+
+If you use a shell other than Bash, reload that shell's configuration instead.
+
+### Build and test the workshop
+
+After installation, clone the repository and run the commands from its root directory:
+
+```sh
+git clone https://github.com/rjaysolamo/caraga-evm-workshop.git
+cd caraga-evm-workshop
+forge build
+forge test -vv
+```
+
 
 ## Documentation
 
