@@ -78,6 +78,55 @@ foundryup
 
 If you use a shell other than Bash, reload that shell's configuration instead.
 
+### Install Foundry on Windows using PowerShell
+
+**Important:** Foundry's official `foundryup` installer does not run directly in PowerShell or Command Prompt. On Windows, use **WSL 2 (recommended)** or Git Bash. The steps below use PowerShell to install WSL, then install Foundry inside Ubuntu.
+
+1. Open **PowerShell as Administrator**.
+2. Install WSL 2 with Ubuntu:
+
+   ```powershell
+   wsl --install -d Ubuntu
+   ```
+
+3. Restart Windows if prompted. Open **Ubuntu** from the Start menu and create your Linux username and password when asked.
+4. In the Ubuntu terminal, install Foundry:
+
+   ```sh
+   curl -L https://foundry.paradigm.xyz | bash
+   source ~/.bashrc
+   foundryup
+   ```
+
+5. Verify the tools inside the Ubuntu terminal:
+
+   ```sh
+   forge --version
+   cast --version
+   anvil --version
+   ```
+
+6. Clone and build the workshop inside Ubuntu:
+
+   ```sh
+   git clone https://github.com/rjaysolamo/caraga-evm-workshop.git
+   cd caraga-evm-workshop
+   forge build
+   forge test -vv
+   ```
+
+7. (Optional) Use the project in VS Code: install the **WSL** extension, open the Ubuntu terminal in the project directory, and run:
+
+   ```sh
+   code .
+   ```
+
+   VS Code will open the project using its WSL environment. Run Foundry commands in the WSL terminal, not in a regular PowerShell terminal.
+
+**Alternative:** You can install [Git for Windows](https://git-scm.com/downloads/win), open **Git Bash**, and follow the macOS/Linux Foundry installer commands there. Do not paste the Linux `source ~/.bashrc` command into PowerShell.
+
+For details, see the [official Foundry installation guide](https://getfoundry.sh/introduction/installation/).
+
 ### Build and test the workshop
 
 After installation, clone the repository and run the commands from its root directory:
